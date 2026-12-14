@@ -1,68 +1,28 @@
+async function compartirVideo() {
 
-async function compartirVideo(boton) {
-
-    const titulo = boton.dataset.titulo;
-    const urlVideo = new URL(
-        boton.dataset.url,
-        window.location.origin
-    ).href;
+    const url = window.location.href;
 
     const datos = {
-        title: titulo,
-        text: `¡Mira este video en JardinesTV! ${titulo}`,
-        url: urlVideo
+        title: "JardinesTV",
+        text: "¡Mira este video en JardinesTV!",
+        url: url
     };
 
-    try {
+    if (navigator.share) {
 
-        if (navigator.share) {
-
+        try {
             await navigator.share(datos);
 
-        } else {
-
-            await navigator.clipboard.writeText(urlVideo);
-
-            alert("¡Enlace del video copiado!");
-
+        } catch (error) {
+            console.log("Compartir cancelado:", error);
         }
 
-    } catch (error) {
+    } else {
 
-        if (error.name !== "AbortError") {
-            console.error("Error al compartir:", error);
-        }
+        await navigator.clipboard.writeText(url);
+
+        alert("¡Enlace copiado! Ya puedes compartirlo.");
 
     }
 
 }
-
-
-// async function compartirVideo() {
-
-//     const url = window.location.href;
-
-//     const datos = {
-//         title: "JardinesTV",
-//         text: "¡Mira este video en JardinesTV!",
-//         url: url
-//     };
-
-//     if (navigator.share) {
-
-//         try {
-//             await navigator.share(datos);
-
-//         } catch (error) {
-//             console.log("Compartir cancelado:", error);
-//         }
-
-//     } else {
-
-//         await navigator.clipboard.writeText(url);
-
-//         alert("¡Enlace copiado! Ya puedes compartirlo.");
-
-//     }
-
-// }
