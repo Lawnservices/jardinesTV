@@ -62,7 +62,11 @@
                 <div class="video-actions">
                     <button>❤️ Like</button>
                     <button>💬 Comentario</button>
-                    <button onclick="compartirVideo()">📤 Compartir</button>
+                    <button onclick="compartirVideo(this)"
+    data-titulo="{{ video.titulo }}"
+    data-url="{{ video.url_video }}">
+    📤 Compartir
+</button>
                 </div>
             </div>
             {% else %}
