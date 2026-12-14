@@ -61,7 +61,7 @@ async function cargarVideos(){
                 <div class="video-info">
 
                     <h3>
-                        🌱 ${escapeHTML(video.titulo||"")}
+                        ${escapeHTML(video.titulo||"")}
                     </h3>
 
                     <p>
