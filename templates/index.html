@@ -62,7 +62,7 @@
                 <div class="video-actions">
                     <button>❤️ Like</button>
                     <button>💬 Comentario</button>
-                    <button>📤 Compartir</button>
+                    <button onclick="compartirVideo()">📤 Compartir</button>
                 </div>
             </div>
             {% else %}
@@ -75,6 +75,8 @@
         <p>© 2026 JardinesTV || Todos los derechos reservados</p>
     </footer>
     <script src="{{ url_for('static', filename='js/videos.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/comparte.js') }}"></script>
+
 </body>
 
 </html>
