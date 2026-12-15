@@ -40,8 +40,8 @@ function crearThumbnail(videoFile) {
         video.onloadedmetadata = () => {
 
             video.currentTime = Math.min(
-                2,
-                video.duration / 2
+                6,
+                video.duration / 6
             );
 
         };
