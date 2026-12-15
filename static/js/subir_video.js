@@ -24,17 +24,37 @@ const formulario = document.querySelector("form");
 // =============================
 // CREAR THUMBNAIL
 // =============================
+
+
 function crearThumbnail(videoFile) {
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
+
         const video = document.createElement("video");
-        video.src = URL.createObjectURL(videoFile);
-        video.currentTime = 1;
-        video.onloadeddata = () => {
+        const videoURL = URL.createObjectURL(videoFile);
+
+        video.preload = "auto";
+        video.muted = true;
+        video.playsInline = true;
+
+        video.onloadedmetadata = () => {
+
+            video.currentTime = Math.min(
+                2,
+                video.duration / 2
+            );
+
+        };
+
+        video.onseeked = () => {
+
             const canvas = document.createElement("canvas");
+
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
+
             const ctx = canvas.getContext("2d");
+
             ctx.drawImage(
                 video,
                 0,
@@ -42,12 +62,56 @@ function crearThumbnail(videoFile) {
                 canvas.width,
                 canvas.height
             );
+
             canvas.toBlob((blob) => {
-                resolve(blob);
-            }, "image/jpeg", 0.90);
+
+                URL.revokeObjectURL(videoURL);
+
+                if (blob) {
+                    resolve(blob);
+                } else {
+                    reject(new Error("No se pudo crear la miniatura"));
+                }
+
+            }, "image/jpeg", 0.95);
+
         };
+
+        video.onerror = () => {
+            URL.revokeObjectURL(videoURL);
+            reject(new Error("No se pudo cargar el video"));
+        };
+
+        video.src = videoURL;
+
     });
+
 }
+
+// function crearThumbnail(videoFile) {
+
+//     return new Promise((resolve) => {
+//         const video = document.createElement("video");
+//         video.src = URL.createObjectURL(videoFile);
+//         video.currentTime = 1;
+//         video.onloadeddata = () => {
+//             const canvas = document.createElement("canvas");
+//             canvas.width = video.videoWidth;
+//             canvas.height = video.videoHeight;
+//             const ctx = canvas.getContext("2d");
+//             ctx.drawImage(
+//                 video,
+//                 0,
+//                 0,
+//                 canvas.width,
+//                 canvas.height
+//             );
+//             canvas.toBlob((blob) => {
+//                 resolve(blob);
+//             }, "image/jpeg", 0.90);
+//         };
+//     });
+// }
 formulario.addEventListener("submit", async (e) => {
     e.preventDefault();
     const boton = formulario.querySelector("button");
